@@ -1,0 +1,50 @@
+plugins {
+    id "java"
+}
+
+group = "spireagent"
+version = "0.1.0"
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly fileTree(dir: "libs", include: ["*.jar"])
+    implementation "com.google.code.gson:gson:2.10.1"
+}
+
+tasks.withType(JavaCompile).all {
+    options.encoding = "UTF-8"
+}
+
+tasks.register("checkGameLibs") {
+    doLast {
+        def jarNames = fileTree("libs").files.collect { it.name.toLowerCase() }
+        def requiredKeywords = ["desktop-1.0", "basemod", "modthespire"]
+        def missing = []
+        requiredKeywords.each { keyword ->
+            if (!jarNames.any { it.contains(keyword) }) {
+                missing.add(keyword)
+            }
+        }
+        if (!missing.isEmpty()) {
+            throw new GradleException(
+                "Missing required game/mod jars in libs/: " + missing.join(", ") +
+                ". Please put desktop-1.0.jar, BaseMod.jar, ModTheSpire.jar into libs/."
+            )
+        }
+    }
+}
+
+jar {
+    archiveBaseName = "SpireAgent"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    dependsOn "checkGameLibs"
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}

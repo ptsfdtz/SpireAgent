@@ -1,0 +1,429 @@
+Compiled from "ModTextInput.java"
+public class basemod.ModTextInput implements basemod.IUIElement,basemod.interfaces.TextReceiver {
+  public basemod.ModPanel parent;
+
+  public java.lang.String text;
+
+  public float x;
+
+  public float y;
+
+  public float width;
+
+  public float height;
+
+  public com.badlogic.gdx.graphics.Color color;
+
+  public com.badlogic.gdx.graphics.Color backColor;
+
+  public com.badlogic.gdx.graphics.Color tickColor;
+
+  public com.badlogic.gdx.graphics.g2d.BitmapFont font;
+
+  boolean inputActive;
+
+  float tick;
+
+  public basemod.ModTextInput(java.lang.String, float, float, float, float, basemod.ModPanel, java.util.function.Consumer<basemod.ModTextInput>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: fload_2
+       3: fload_3
+       4: fload         4
+       6: fload         5
+       8: getstatic     #1                  // Field com/badlogic/gdx/graphics/Color.BLACK:Lcom/badlogic/gdx/graphics/Color;
+      11: getstatic     #2                  // Field com/megacrit/cardcrawl/helpers/FontHelper.buttonLabelFont:Lcom/badlogic/gdx/graphics/g2d/BitmapFont;
+      14: aload         6
+      16: aload         7
+      18: invokespecial #3                  // Method "<init>":(Ljava/lang/String;FFFFLcom/badlogic/gdx/graphics/Color;Lcom/badlogic/gdx/graphics/g2d/BitmapFont;Lbasemod/ModPanel;Ljava/util/function/Consumer;)V
+      21: return
+
+  public basemod.ModTextInput(java.lang.String, float, float, float, float, com.badlogic.gdx.graphics.Color, basemod.ModPanel, java.util.function.Consumer<basemod.ModTextInput>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: fload_2
+       3: fload_3
+       4: fload         4
+       6: fload         5
+       8: aload         6
+      10: getstatic     #2                  // Field com/megacrit/cardcrawl/helpers/FontHelper.buttonLabelFont:Lcom/badlogic/gdx/graphics/g2d/BitmapFont;
+      13: aload         7
+      15: aload         8
+      17: invokespecial #3                  // Method "<init>":(Ljava/lang/String;FFFFLcom/badlogic/gdx/graphics/Color;Lcom/badlogic/gdx/graphics/g2d/BitmapFont;Lbasemod/ModPanel;Ljava/util/function/Consumer;)V
+      20: return
+
+  public basemod.ModTextInput(java.lang.String, float, float, float, float, com.badlogic.gdx.graphics.g2d.BitmapFont, basemod.ModPanel, java.util.function.Consumer<basemod.ModTextInput>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: fload_2
+       3: fload_3
+       4: fload         4
+       6: fload         5
+       8: getstatic     #1                  // Field com/badlogic/gdx/graphics/Color.BLACK:Lcom/badlogic/gdx/graphics/Color;
+      11: aload         6
+      13: aload         7
+      15: aload         8
+      17: invokespecial #3                  // Method "<init>":(Ljava/lang/String;FFFFLcom/badlogic/gdx/graphics/Color;Lcom/badlogic/gdx/graphics/g2d/BitmapFont;Lbasemod/ModPanel;Ljava/util/function/Consumer;)V
+      20: return
+
+  public basemod.ModTextInput(java.lang.String, float, float, float, float, com.badlogic.gdx.graphics.Color, com.badlogic.gdx.graphics.g2d.BitmapFont, basemod.ModPanel, java.util.function.Consumer<basemod.ModTextInput>);
+    Code:
+       0: aload_0
+       1: invokespecial #4                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: getstatic     #5                  // Field com/badlogic/gdx/graphics/Color.WHITE:Lcom/badlogic/gdx/graphics/Color;
+       8: invokevirtual #6                  // Method com/badlogic/gdx/graphics/Color.cpy:()Lcom/badlogic/gdx/graphics/Color;
+      11: putfield      #7                  // Field backColor:Lcom/badlogic/gdx/graphics/Color;
+      14: aload_0
+      15: getstatic     #1                  // Field com/badlogic/gdx/graphics/Color.BLACK:Lcom/badlogic/gdx/graphics/Color;
+      18: invokevirtual #6                  // Method com/badlogic/gdx/graphics/Color.cpy:()Lcom/badlogic/gdx/graphics/Color;
+      21: putfield      #8                  // Field tickColor:Lcom/badlogic/gdx/graphics/Color;
+      24: aload_0
+      25: iconst_m1
+      26: putfield      #9                  // Field charLimit:I
+      29: aload_0
+      30: aconst_null
+      31: putfield      #10                 // Field charFilter:Ljava/util/function/Predicate;
+      34: aload_0
+      35: aconst_null
+      36: putfield      #11                 // Field validator:Ljava/util/function/Predicate;
+      39: aload_0
+      40: iconst_0
+      41: putfield      #12                 // Field inputActive:Z
+      44: aload_0
+      45: fconst_1
+      46: putfield      #13                 // Field tick:F
+      49: aload_0
+      50: aload_0
+      51: aload_1
+      52: dup_x1
+      53: putfield      #14                 // Field text:Ljava/lang/String;
+      56: putfield      #15                 // Field lastValidText:Ljava/lang/String;
+      59: aload_0
+      60: fload_2
+      61: invokevirtual #16                 // Method setX:(F)V
+      64: aload_0
+      65: fload_3
+      66: invokevirtual #17                 // Method setY:(F)V
+      69: aload_0
+      70: fload         4
+      72: getstatic     #18                 // Field com/megacrit/cardcrawl/core/Settings.scale:F
+      75: fmul
+      76: putfield      #19                 // Field width:F
+      79: aload_0
+      80: fload         5
+      82: getstatic     #18                 // Field com/megacrit/cardcrawl/core/Settings.scale:F
+      85: fmul
+      86: putfield      #20                 // Field height:F
+      89: aload_0
+      90: new           #21                 // class com/megacrit/cardcrawl/helpers/Hitbox
+      93: dup
+      94: aload_0
+      95: getfield      #22                 // Field x:F
+      98: aload_0
+      99: getfield      #23                 // Field y:F
+     102: fload         4
+     104: fload         5
+     106: invokespecial #24                 // Method com/megacrit/cardcrawl/helpers/Hitbox."<init>":(FFFF)V
+     109: putfield      #25                 // Field hb:Lcom/megacrit/cardcrawl/helpers/Hitbox;
+     112: aload_0
+     113: aload         6
+     115: invokevirtual #6                  // Method com/badlogic/gdx/graphics/Color.cpy:()Lcom/badlogic/gdx/graphics/Color;
+     118: putfield      #26                 // Field color:Lcom/badlogic/gdx/graphics/Color;
+     121: aload_0
+     122: aload         7
+     124: putfield      #27                 // Field font:Lcom/badlogic/gdx/graphics/g2d/BitmapFont;
+     127: aload_0
+     128: aload         8
+     130: putfield      #28                 // Field parent:Lbasemod/ModPanel;
+     133: aload_0
+     134: aload         9
+     136: putfield      #29                 // Field valueSetListener:Ljava/util/function/Consumer;
+     139: return
+
+  public basemod.ModTextInput setCharacterLimit(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #9                  // Field charLimit:I
+       5: aload_0
+       6: areturn
+
+  public basemod.ModTextInput setCharacterFilter(java.util.function.Predicate<java.lang.Character>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #10                 // Field charFilter:Ljava/util/function/Predicate;
+       5: aload_0
+       6: areturn
+
+  public basemod.ModTextInput setResultValidator(java.util.function.Predicate<java.lang.String>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #11                 // Field validator:Ljava/util/function/Predicate;
+       5: aload_0
+       6: areturn
+
+  public void render(com.badlogic.gdx.graphics.g2d.SpriteBatch);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #26                 // Field color:Lcom/badlogic/gdx/graphics/Color;
+       5: invokevirtual #30                 // Method com/badlogic/gdx/graphics/g2d/SpriteBatch.setColor:(Lcom/badlogic/gdx/graphics/Color;)V
+       8: aload_1
+       9: getstatic     #31                 // Field com/megacrit/cardcrawl/helpers/ImageMaster.WHITE_SQUARE_IMG:Lcom/badlogic/gdx/graphics/Texture;
+      12: aload_0
+      13: getfield      #22                 // Field x:F
+      16: fconst_2
+      17: fsub
+      18: aload_0
+      19: getfield      #23                 // Field y:F
+      22: fconst_2
+      23: fsub
+      24: aload_0
+      25: getfield      #19                 // Field width:F
+      28: ldc           #32                 // float 4.0f
+      30: fadd
+      31: aload_0
+      32: getfield      #20                 // Field height:F
+      35: ldc           #32                 // float 4.0f
+      37: fadd
+      38: invokevirtual #33                 // Method com/badlogic/gdx/graphics/g2d/SpriteBatch.draw:(Lcom/badlogic/gdx/graphics/Texture;FFFF)V
+      41: aload_1
+      42: aload_0
+      43: getfield      #7                  // Field backColor:Lcom/badlogic/gdx/graphics/Color;
+      46: invokevirtual #30                 // Method com/badlogic/gdx/graphics/g2d/SpriteBatch.setColor:(Lcom/badlogic/gdx/graphics/Color;)V
+      49: aload_1
+      50: getstatic     #31                 // Field com/megacrit/cardcrawl/helpers/ImageMaster.WHITE_SQUARE_IMG:Lcom/badlogic/gdx/graphics/Texture;
+      53: aload_0
+      54: getfield      #22                 // Field x:F
+      57: aload_0
+      58: getfield      #23                 // Field y:F
+      61: aload_0
+      62: getfield      #19                 // Field width:F
+      65: aload_0
+      66: getfield      #20                 // Field height:F
+      69: invokevirtual #33                 // Method com/badlogic/gdx/graphics/g2d/SpriteBatch.draw:(Lcom/badlogic/gdx/graphics/Texture;FFFF)V
+      72: aload_1
+      73: aload_0
+      74: getfield      #27                 // Field font:Lcom/badlogic/gdx/graphics/g2d/BitmapFont;
+      77: aload_0
+      78: getfield      #14                 // Field text:Ljava/lang/String;
+      81: aload_0
+      82: getfield      #22                 // Field x:F
+      85: ldc           #32                 // float 4.0f
+      87: fadd
+      88: aload_0
+      89: getfield      #23                 // Field y:F
+      92: aload_0
+      93: getfield      #20                 // Field height:F
+      96: fconst_2
+      97: fdiv
+      98: fadd
+      99: aload_0
+     100: getfield      #26                 // Field color:Lcom/badlogic/gdx/graphics/Color;
+     103: invokestatic  #34                 // Method com/megacrit/cardcrawl/helpers/FontHelper.renderFontLeft:(Lcom/badlogic/gdx/graphics/g2d/SpriteBatch;Lcom/badlogic/gdx/graphics/g2d/BitmapFont;Ljava/lang/String;FFLcom/badlogic/gdx/graphics/Color;)V
+     106: aload_0
+     107: getfield      #12                 // Field inputActive:Z
+     110: ifeq          172
+     113: aload_0
+     114: getfield      #13                 // Field tick:F
+     117: ldc           #35                 // float 0.4f
+     119: fcmpl
+     120: ifle          172
+     123: aload_1
+     124: aload_0
+     125: getfield      #8                  // Field tickColor:Lcom/badlogic/gdx/graphics/Color;
+     128: invokevirtual #30                 // Method com/badlogic/gdx/graphics/g2d/SpriteBatch.setColor:(Lcom/badlogic/gdx/graphics/Color;)V
+     131: aload_1
+     132: getstatic     #31                 // Field com/megacrit/cardcrawl/helpers/ImageMaster.WHITE_SQUARE_IMG:Lcom/badlogic/gdx/graphics/Texture;
+     135: aload_0
+     136: getfield      #22                 // Field x:F
+     139: aload_0
+     140: getfield      #27                 // Field font:Lcom/badlogic/gdx/graphics/g2d/BitmapFont;
+     143: aload_0
+     144: getfield      #14                 // Field text:Ljava/lang/String;
+     147: fconst_1
+     148: invokestatic  #36                 // Method com/megacrit/cardcrawl/helpers/FontHelper.getWidth:(Lcom/badlogic/gdx/graphics/g2d/BitmapFont;Ljava/lang/String;F)F
+     151: fadd
+     152: ldc           #37                 // float 3.0f
+     154: fadd
+     155: aload_0
+     156: getfield      #23                 // Field y:F
+     159: fconst_2
+     160: fadd
+     161: fconst_2
+     162: aload_0
+     163: getfield      #20                 // Field height:F
+     166: ldc           #32                 // float 4.0f
+     168: fsub
+     169: invokevirtual #33                 // Method com/badlogic/gdx/graphics/g2d/SpriteBatch.draw:(Lcom/badlogic/gdx/graphics/Texture;FFFF)V
+     172: return
+
+  public void update();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field hb:Lcom/megacrit/cardcrawl/helpers/Hitbox;
+       4: aload_0
+       5: getfield      #22                 // Field x:F
+       8: aload_0
+       9: getfield      #23                 // Field y:F
+      12: invokevirtual #38                 // Method com/megacrit/cardcrawl/helpers/Hitbox.update:(FF)V
+      15: aload_0
+      16: dup
+      17: getfield      #13                 // Field tick:F
+      20: getstatic     #39                 // Field com/badlogic/gdx/Gdx.graphics:Lcom/badlogic/gdx/Graphics;
+      23: invokeinterface #40,  1           // InterfaceMethod com/badlogic/gdx/Graphics.getRawDeltaTime:()F
+      28: fsub
+      29: putfield      #13                 // Field tick:F
+      32: aload_0
+      33: getfield      #13                 // Field tick:F
+      36: fconst_0
+      37: fcmpg
+      38: ifgt          46
+      41: aload_0
+      42: fconst_1
+      43: putfield      #13                 // Field tick:F
+      46: getstatic     #41                 // Field com/megacrit/cardcrawl/helpers/input/InputHelper.justClickedLeft:Z
+      49: ifne          58
+      52: getstatic     #42                 // Field com/megacrit/cardcrawl/helpers/input/InputHelper.justClickedRight:Z
+      55: ifeq          96
+      58: aload_0
+      59: getfield      #25                 // Field hb:Lcom/megacrit/cardcrawl/helpers/Hitbox;
+      62: getfield      #43                 // Field com/megacrit/cardcrawl/helpers/Hitbox.hovered:Z
+      65: ifeq          92
+      68: aload_0
+      69: getfield      #12                 // Field inputActive:Z
+      72: ifne          85
+      75: aload_0
+      76: iconst_1
+      77: putfield      #12                 // Field inputActive:Z
+      80: aload_0
+      81: fconst_1
+      82: putfield      #13                 // Field tick:F
+      85: aload_0
+      86: invokestatic  #44                 // Method basemod/patches/com/megacrit/cardcrawl/helpers/input/ScrollInputProcessor/TextInput.startTextReceiver:(Lbasemod/interfaces/TextReceiver;)V
+      89: goto          96
+      92: aload_0
+      93: invokespecial #45                 // Method finishEntry:()V
+      96: return
+
+  public int renderLayer();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public int updateOrder();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void set(float, float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: invokevirtual #16                 // Method setX:(F)V
+       5: aload_0
+       6: fload_2
+       7: invokevirtual #17                 // Method setY:(F)V
+      10: return
+
+  public void setX(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: getstatic     #18                 // Field com/megacrit/cardcrawl/core/Settings.scale:F
+       5: fmul
+       6: putfield      #22                 // Field x:F
+       9: return
+
+  public void setY(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: getstatic     #18                 // Field com/megacrit/cardcrawl/core/Settings.scale:F
+       5: fmul
+       6: putfield      #23                 // Field y:F
+       9: return
+
+  public float getX();
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field x:F
+       4: getstatic     #18                 // Field com/megacrit/cardcrawl/core/Settings.scale:F
+       7: fdiv
+       8: freturn
+
+  public float getY();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field y:F
+       4: getstatic     #18                 // Field com/megacrit/cardcrawl/core/Settings.scale:F
+       7: fdiv
+       8: freturn
+
+  public java.lang.String getCurrentText();
+    Code:
+       0: aload_0
+       1: getfield      #14                 // Field text:Ljava/lang/String;
+       4: areturn
+
+  public void setText(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #14                 // Field text:Ljava/lang/String;
+       5: return
+
+  public boolean isDone();
+    Code:
+       0: aload_0
+       1: getfield      #28                 // Field parent:Lbasemod/ModPanel;
+       4: getfield      #50                 // Field basemod/ModPanel.isUp:Z
+       7: ifne          16
+      10: aload_0
+      11: invokespecial #45                 // Method finishEntry:()V
+      14: iconst_1
+      15: ireturn
+      16: iconst_0
+      17: ireturn
+
+  public boolean onPushEnter();
+    Code:
+       0: aload_0
+       1: invokespecial #45                 // Method finishEntry:()V
+       4: iconst_1
+       5: ireturn
+
+  public boolean acceptCharacter(char);
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field font:Lcom/badlogic/gdx/graphics/g2d/BitmapFont;
+       4: invokevirtual #51                 // Method com/badlogic/gdx/graphics/g2d/BitmapFont.getData:()Lcom/badlogic/gdx/graphics/g2d/BitmapFont$BitmapFontData;
+       7: iload_1
+       8: invokevirtual #52                 // Method com/badlogic/gdx/graphics/g2d/BitmapFont$BitmapFontData.hasGlyph:(C)Z
+      11: ifeq          41
+      14: aload_0
+      15: getfield      #10                 // Field charFilter:Ljava/util/function/Predicate;
+      18: ifnull        37
+      21: aload_0
+      22: getfield      #10                 // Field charFilter:Ljava/util/function/Predicate;
+      25: iload_1
+      26: invokestatic  #53                 // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+      29: invokeinterface #48,  2           // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      34: ifeq          41
+      37: iconst_1
+      38: goto          42
+      41: iconst_0
+      42: ireturn
+
+  public int getCharLimit();
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field charLimit:I
+       4: ireturn
+}
