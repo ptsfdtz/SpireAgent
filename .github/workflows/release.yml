@@ -1,0 +1,111 @@
+name: Publish Release
+
+on:
+  push:
+    branches:
+      - release
+    tags:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Resolve release metadata
+        id: meta
+        shell: pwsh
+        run: |
+          $refType = "${{ github.ref_type }}"
+          $refName = "${{ github.ref_name }}"
+          $sha = "${{ github.sha }}"
+          $shortSha = $sha.Substring(0, 7)
+          $skip = "false"
+
+          if ($refType -eq "branch" -and $refName -eq "release") {
+            $pointingTags = @(git tag --points-at $sha)
+            if ($pointingTags.Count -gt 0) {
+              Write-Host "Found tags on this commit, skip branch-triggered release to avoid duplicates."
+              $skip = "true"
+            }
+            $tag = "release-$shortSha"
+            $name = "Release $shortSha"
+          } elseif ($refType -eq "tag") {
+            $tag = $refName
+            $name = $refName
+          } else {
+            throw "Unsupported ref type: $refType"
+          }
+
+          "skip=$skip" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "name=$name" >> $env:GITHUB_OUTPUT
+
+      - name: Setup Java 8
+        if: steps.meta.outputs.skip != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+
+      - name: Build jar if game jars are available
+        if: steps.meta.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $required = @(
+            "libs\desktop-1.0.jar",
+            "libs\ModTheSpire.jar",
+            "libs\BaseMod.jar"
+          )
+          $missing = $required | Where-Object { -not (Test-Path $_) }
+          if ($missing.Count -gt 0) {
+            Write-Host "Skipping build, missing required jars: $($missing -join ', ')"
+            exit 0
+          }
+
+          .\tools\build.ps1
+
+      - name: Create release
+        if: steps.meta.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $title = "${{ steps.meta.outputs.name }}"
+          $target = "${{ github.sha }}"
+
+          gh release view $tag 1>$null 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release for tag $tag already exists, skip create."
+            exit 0
+          }
+
+          gh release create $tag --target $target --title $title --generate-notes
+
+      - name: Upload jar assets when present
+        if: steps.meta.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $assets = Get-ChildItem -Path "build\libs\*.jar" -File -ErrorAction SilentlyContinue
+          if (-not $assets) {
+            Write-Host "No jar artifacts found; release will include source archives only."
+            exit 0
+          }
+
+          foreach ($asset in $assets) {
+            gh release upload $tag $asset.FullName --clobber
+          }

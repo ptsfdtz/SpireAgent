@@ -4,5 +4,3 @@ build/
 out/
 .idea/
 *.iml
-libs/*.jar
-!libs/.gitkeep
