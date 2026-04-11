@@ -220,7 +220,7 @@ public class SpireAgentMod implements PostInitializeSubscriber, PostUpdateSubscr
             return;
         }
 
-        final GameSnapshot snapshot = GameStateCollector.collect(AdviceMode.GENERAL);
+        final GameSnapshot snapshot = collectSnapshotWithRouteRetry(AdviceMode.GENERAL);
         final List<OpenAiCompatibleClient.ChatTurn> history = snapshotChatTurns();
         addChat("user", userMessage);
         chatStatus = "AI 正在思考...";
@@ -583,7 +583,7 @@ public class SpireAgentMod implements PostInitializeSubscriber, PostUpdateSubscr
             return;
         }
 
-        final GameSnapshot snapshot = GameStateCollector.collect(mode);
+        final GameSnapshot snapshot = collectSnapshotWithRouteRetry(mode);
         queueBubble("SpireAgent: 正在分析当前局面...");
         chatStatus = "AI 正在处理快捷建议...";
 
@@ -609,6 +609,52 @@ public class SpireAgentMod implements PostInitializeSubscriber, PostUpdateSubscr
                 }
             }
         });
+    }
+
+    private GameSnapshot collectSnapshotWithRouteRetry(AdviceMode mode) {
+        GameSnapshot snapshot = GameStateCollector.collect(mode);
+        if (!shouldRetryRouteSnapshot(snapshot)) {
+            return snapshot;
+        }
+
+        final int maxRetries = 5;
+        for (int i = 1; i <= maxRetries; i++) {
+            sleepQuietly(70L);
+            GameSnapshot retried = GameStateCollector.collect(mode);
+            if (!shouldRetryRouteSnapshot(retried)) {
+                retried.notes.add("routeRetry=resolved@" + i);
+                return retried;
+            }
+            snapshot = retried;
+        }
+
+        if (snapshot != null) {
+            snapshot.notes.add("routeRetry=stillEmpty@" + maxRetries);
+        }
+        return snapshot;
+    }
+
+    private boolean shouldRetryRouteSnapshot(GameSnapshot snapshot) {
+        if (snapshot == null || snapshot.mapSummary == null) {
+            return false;
+        }
+
+        boolean mapContext = "MAP".equalsIgnoreCase(snapshot.currentScreen) || snapshot.mapSummary.currentY < 0;
+        if (!mapContext) {
+            return false;
+        }
+
+        boolean noRoutes = snapshot.nextRouteOptions == null || snapshot.nextRouteOptions.isEmpty();
+        boolean noBranches = snapshot.mapSummary.branches == null || snapshot.mapSummary.branches.isEmpty();
+        return noRoutes && noBranches;
+    }
+
+    private void sleepQuietly(long millis) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private void queueBubble(String text) {
@@ -766,7 +812,8 @@ public class SpireAgentMod implements PostInitializeSubscriber, PostUpdateSubscr
                 chatStatus = "输入为空，未发送。";
                 return true;
             }
-            finishInput(null, false);
+            // Clear input buffer right after sending so stale text does not remain visible.
+            finishInput(null, true);
             submitChatMessage(message);
             return true;
         }
