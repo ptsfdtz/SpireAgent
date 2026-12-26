@@ -1,9 +1,6 @@
 package spireagent;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Properties;
@@ -84,6 +81,9 @@ public final class SpireAgentConfig {
         }
         try {
             float parsed = Float.parseFloat(raw);
+            if (!Float.isFinite(parsed)) {
+                return 0.2f;
+            }
             if (parsed < 0f) {
                 return 0f;
             }
@@ -121,15 +121,13 @@ public final class SpireAgentConfig {
     }
 
     public static synchronized void saveFromSettings(String apiKey, String apiBase, String model) throws IOException {
-        Properties properties = loadProperties();
+        // Keep the active settings unchanged until the complete replacement succeeds.
+        Properties properties = ConfigFile.read(CONFIG_PATH);
         putOrRemove(properties, FILE_API_KEY, apiKey);
         putOrRemove(properties, FILE_API_BASE, apiBase);
         putOrRemove(properties, FILE_MODEL, model);
 
-        Files.createDirectories(CONFIG_PATH.getParent());
-        try (OutputStream outputStream = Files.newOutputStream(CONFIG_PATH)) {
-            properties.store(outputStream, "SpireAgent configuration");
-        }
+        ConfigFile.replace(CONFIG_PATH, properties);
         cachedProperties = properties;
     }
 
@@ -179,16 +177,13 @@ public final class SpireAgentConfig {
             return cachedProperties;
         }
 
-        Properties properties = new Properties();
-        if (Files.exists(CONFIG_PATH)) {
-            try (InputStream inputStream = Files.newInputStream(CONFIG_PATH)) {
-                properties.load(inputStream);
-            } catch (IOException ignored) {
-                // Invalid config should not crash gameplay.
-            }
+        try {
+            cachedProperties = ConfigFile.read(CONFIG_PATH);
+        } catch (IOException ignored) {
+            // Use defaults for reading. Saving still requires a readable original file.
+            cachedProperties = new Properties();
         }
-        cachedProperties = properties;
-        return properties;
+        return cachedProperties;
     }
 
     private static String trimOrDefault(String input, String fallback) {

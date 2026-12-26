@@ -72,6 +72,18 @@ $env:SPIREAGENT_MODEL = "gpt-4.1-mini"
 
 - `build/libs/SpireAgent-0.1.0.jar`
 
+### 客户端回归测试
+
+已有编译依赖和本地 Gradle 后，可以单独执行测试。测试使用模拟 HTTP 响应和临时属性文件，无需启动游戏、提供 API Key 或连接模型。
+
+```powershell
+.\.gradle-dist\gradle-6.9.4\bin\gradle.bat test
+```
+
+客户端接受 `message.content` 中的字符串或文本分段。空白内容、无效 JSON 和超过 1 MiB 的响应会提示失败。HTTP 错误仅显示状态码，错误正文不会写入提示或日志。正常回复仍按下文说明记录。
+
+设置保存时先将完整配置写入同目录的临时文件，再替换原文件。若已有文件无法读取或属性转义格式错误，保存会中止，以便先修复原配置。
+
 ## 5. 安装到游戏
 
 把 `build/libs/SpireAgent-0.1.0.jar` 复制到 `SlayTheSpire/mods` 目录，然后通过 ModTheSpire 启动游戏。
